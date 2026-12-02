@@ -2,12 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 휴대폰 화면 폭에 맞추고, 확대 없이 1:1로 보이게 함 -->
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 휴대폰 화면 폭에 맞추고, 확대 없이 1:1로 보이게 함
+     확대하면 버튼 터치 위치가 어긋나므로 확대 금지 (maximum-scale=1, user-scalable=no) -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>출석체크</title>
 <style>
   /* 페이지 자체는 여백·스크롤 없이 화면 전체를 출석 화면에 내어 줌 */
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #f4f6f9; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f4f6f9;
+    touch-action: pan-x pan-y; }  /* 두 손가락 확대 막기 (스크롤은 허용) */
   /* 출석 화면(Apps Script 웹 앱)을 화면 크기 그대로 꽉 채움
      → 휴대폰을 돌리면 출석 화면도 같이 가로/세로로 바뀜
      화면 고정(position: fixed)을 쓰면 휴대폰 주소창이 나타났다 사라질 때
@@ -20,5 +22,10 @@
 <!-- 출석 웹 앱 주소(/exec). 배포 주소가 바뀌면 이 src만 고치면 됨 -->
 <iframe src="https://script.google.com/macros/s/AKfycbyh_tEMreOLy8WnduqllKnVGmUu7xF6jUiT2umdu1wjQJiHCALZvDQM4m7DBDMZPCc2AQ/exec"
         title="출석체크"></iframe>
+<script>
+  // 아이폰 사파리는 확대 금지 설정을 무시하므로, 두 손가락 확대 동작 자체를 막음
+  ['gesturestart', 'gesturechange'].forEach(t =>
+    document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+</script>
 </body>
 </html>
