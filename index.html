@@ -10,9 +10,10 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #f4f6f9; }
   /* 출석 화면(Apps Script 웹 앱)을 화면 크기 그대로 꽉 채움
      → 휴대폰을 돌리면 출석 화면도 같이 가로/세로로 바뀜
-     (아이폰 주소창 때문에 높이가 어긋나지 않도록 top/bottom 고정 방식 사용) */
-  iframe { position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    width: 100%; height: 100%; border: 0; display: block; }
+     화면 고정(position: fixed)을 쓰면 휴대폰 주소창이 나타났다 사라질 때
+     터치 위치가 아래위로 어긋나는 문제가 있어, 일반 배치로 화면 높이만 채움
+     (dvh를 아는 브라우저는 주소창을 뺀 실제 보이는 높이로 계산) */
+  iframe { display: block; width: 100%; height: 100%; height: 100dvh; border: 0; }
 </style>
 </head>
 <body>
